@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Forsaken | FPS Streamer/Pro Player</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inter, arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #f1f5f9;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .top-banner {
+            background: linear-gradient(to right, #e100ff, #e205ff);
+            color: #0f172a;
+            text-align: center;
+            padding: 12px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgb(0 0 0 / 0.3);
+            text-shadow: 1px 1px 2px rgb(0 0 0 / 0.4);
+        }
+
+        .navbar {
+            background-color: #261e3b;
+            padding: 15px 50px;
+            border-bottom: 2px solid #006aff;
+            overflow: auto;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+        }
+
+        .navbar .nav-logo {
+            float: left;
+            color: #0060fc;
+            font-size: 24px;
+            text-decoration: none;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .navbar .nav-menu {
+            float: right;
+            list-style: none;
+            margin-top: 5px;
+        }
+
+        .navbar .nav-menu li {
+            display: inline-block;
+            margin-left: 25px;
+        }
+
+        .navbar .nav-menu li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .navbar .nav-menu li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            left: 0;
+            bottom: -4px;
+            background-color: #3b82f6;
+            transition: width 0.3s;
+        }
+
+        .navbar .nav-menu li a:hover::after {
+            width: 100%;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        main .bio {
+            background-color: #1c2a41;
+            padding: 35px;
+            border-radius: 16px;
+            margin-bottom: 50px;
+            border: 1px solid #273e61;
+            box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+        }
+
+        main .bio img {
+            float: left;
+            width: 160px;
+            height: 160px;
+            border-radius: 12px;
+            margin-right: 20px;
+            margin-bottom: 5px;
+        }
+
+        main .bio h2 {
+            margin-bottom: 15px;
+            font-size: 32px;
+            background: linear-gradient(to right, #3b82f6, #ec4899);
+            background-clip: text;
+            color: transparent;
+        }
+
+        main .bio p {
+            margin-bottom: 15px;
+        }
+
+        main .card-container {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        main .card-container .profile-wrapper {
+            display: inline-block;
+            border: 6px solid white;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgb(0 0 0 / 0.5);
+            overflow: hidden;
+            position: relative;
+        }
+
+        main .card-container .profile-wrapper img {
+            width: 100%;
+            display: block;
+            max-width: 600px;
+        }
+
+        main .card-container .profile-wrapper .badge {
+            background-color: #ef4444;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 14px;
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgb(0 0 0 / 0.3);
+        }
+
+        main .schedule {
+            background-color: #44143e;
+            padding: 30px;
+            border: 1px dashed #3b82f6;
+            margin-bottom: 60px;
+            border-radius: 12px;
+        }
+
+        :is(.schedule, .gallery) h3 {
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 24px;
+        }
+
+        main .schedule ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        main .schedule ul li {
+            margin-bottom: 10px;
+            padding: 10px;
+            transition: 0.3s;
+        }
+
+        main .schedule ul li:nth-child(even) {
+            background-color: rgb(59 130 246 / 0.1);
+            border-radius: 6px;
+        }
+
+        main .schedule ul li:hover {
+            transform: scale(1.02);
+            color: #60a5fa;
+        }
+
+        main .schedule ul li b {
+            color: #3b82f6;
+        }
+
+        main .gallery {
+            text-align: center;
+        }
+
+        main .gallery h3 {
+            text-align: left;
+            margin-bottom: 30px;
+            border-left: 6px solid #3b82f6;
+            padding-left: 15px;
+        }
+
+        main .gallery .video-item {
+            display: inline-block;
+            width: 23%;
+            margin: 1%;
+            background-color: #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        main .gallery .video-item:hover {
+            box-shadow: 0 10px 20px rgb(59 130 246 / 0.3);
+            transform: translateY(-5px);
+            cursor: pointer;
+        }
+
+        main .gallery:has(.video-item:hover) .video-item:not(:hover) {
+            opacity: 0.5;
+            filter: grayscale(80%);
+        }
+
+        main .gallery .video-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        main .gallery .video-item .video-info {
+            padding: 15px;
+        }
+
+        main .gallery .video-item .video-info h4 {
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        main .gallery .video-item .video-info p {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .chat-btn {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            width: 70px;
+            height: 70px;
+            background-color: #b801f0;
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 32px;
+            text-align: center;
+            line-height: 70px;
+            box-shadow: 0 15px 30px rgb(0 0 0 / 0.4);
+            transition: 0.3s;
+        }
+
+        .chat-btn:hover {
+            background-color: #eb00d7;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Promo Banner -->
+    <div class="top-banner">
+        🚀 NEW MERCH DROP! USE CODE "ZPRO" FOR 20% OFF ALL HOODIES.
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="#" class="nav-logo">F0rsakeN</a>
+        <ul class="nav-menu">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Videos</a></li>
+            <li><a href="#">About</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- About Section -->
+        <section class="bio">
+            <img src="assets/images/jason2.png" alt="F0rsakeN Profile" class="bio-img">
+            <h2>Flex God of F0rsakeN</h2>
+            <p>Jason "f0rsakeN" Susanto adalah salah satu pemain profesional Valorant paling
+                berprestasi asal Indonesia yang membela tim esports asal Singapura, Paper Rex. Ia dikenal luas sebagai
+                pemain serbabisa (flex player) dengan mekanik tajam dan gaya bermain agresif yang menjadi identitas khas
+                Paper Rex di panggung kompetitif internasional.!</p>
+            <p>Jason tumbuh di lingkungan yang sangat dekat dengan dunia game dan komputer. Ayahnya yang bekerja sebagai
+                teknisi komputer sekaligus pernah menjaga warnet membuat keluarga memberikan ruang luas bagi
+                anak-anaknya untuk bermain sejak usia dini—Jason sendiri mengaku sudah bermain game sejak taman
+                kanak-kanak.
+
+                Keluarga Susanto kerap dijuluki sebagai "klan FPS" karena hampir seluruh anggotanya menekuni ranah ini:
+        </section>
+
+        <!-- Profile Status -->
+        <section class="card-container">
+            <figure class="profile-wrapper">
+                <span class="badge">● LIVE NOW</span>
+                <img src="assets/images/jason.png" alt="Jason f0rsakeN">
+            </figure>
+        </section>
+
+        <!-- Weekly Schedule -->
+        <section class="schedule">
+            <h3>🎮 Current Streaming Schedule</h3>
+            <ul>
+                <li>Senin: <b>11.00 - 22.00</b> (Ranked Grind)</li>
+                <li>Rabu: <b>19.00 - 22.00</b> (Aim Training)</li>
+                <li>Jumat: <b>22.00 - Late</b> (Horror Night Special)</li>
+                <li>Sabtu: <b>10.00 - 18.00</b> (Community Tournament)</li>
+            </ul>
+        </section>
+
+        <!-- Highlights Gallery -->
+        <section class="gallery">
+            <h3>Latest Highlights</h3>
+
+            <figure class="video-item">
+                <img src="assets/images/4-headshot.png" alt="Clip 1">
+                <figcaption class="video-info">
+                    <h4>Crazy 4 Headshots!!</h4>
+                    <p>3.6M Views • 11 hours ago</p>
+                </figcaption>
+            </figure>
+
+            <figure class="video-item">
+                <img src="assets/images/1v2.png" alt="Clip 2">
+                <figcaption class="video-info">
+                    <h4>1 vs 2</h4>
+                    <p>900K Views • 4 days ago</p>
+                </figcaption>
+            </figure>
+
+            <figure class="video-item">
+                <img src="assets/images/Ace.png" alt="Clip 3">
+                <figcaption class="video-info">
+                    <h4>Clutch Master: 1 vs 5</h4>
+                    <p>5.6M Views • 2 weeks ago</p>
+                </figcaption>
+            </figure>
+
+            <figure class="video-item">
+                <img src="assets/images/Clutch.png" alt="Clip 4">
+                <figcaption class="video-info">
+                    <h4>Top Clutch Masters in Tournament</h4>
+                    <p>10M Views • 1 week ago</p>
+                </figcaption>
+            </figure>
+        </section>
+    </main>
+
+    <!-- Chat Button -->
+    <a href="#" class="chat-btn" title="Join Discord Support">💬</a>
+
+</body>
+
+</html>
